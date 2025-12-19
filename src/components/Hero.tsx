@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { trackCTAClick } from "@/lib/analytics";
 
 export default function Hero() {
   return (
@@ -89,12 +90,14 @@ export default function Hero() {
             >
               <a
                 href="#contact"
+                onClick={() => trackCTAClick("Get in Touch")}
                 className="px-8 py-3 bg-[var(--accent-primary)] text-[var(--background)] font-medium rounded-lg hover:bg-[var(--accent-secondary)] transition-colors text-center"
               >
                 Get in Touch
               </a>
               <a
                 href="#projects"
+                onClick={() => trackCTAClick("View My Work")}
                 className="px-8 py-3 border border-[var(--border)] text-[var(--foreground)] rounded-lg hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] transition-colors text-center"
               >
                 View My Work

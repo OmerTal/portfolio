@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
+import { trackProjectClick } from "@/lib/analytics";
 
 const projects = [
   {
@@ -165,6 +166,7 @@ export default function Projects() {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackProjectClick(project.title)}
                       className="inline-flex items-center gap-2 text-[var(--accent-primary)] hover:text-[var(--accent-secondary)] transition-colors text-sm"
                     >
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

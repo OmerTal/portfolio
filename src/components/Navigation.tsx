@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { trackNavClick } from "@/lib/analytics";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -52,6 +53,7 @@ export default function Navigation() {
                 <a
                   key={item.href}
                   href={item.href}
+                  onClick={() => trackNavClick(item.label)}
                   className="text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors link-underline text-sm tracking-wide"
                 >
                   {item.label}
@@ -110,7 +112,10 @@ export default function Navigation() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => {
+                    trackNavClick(item.label);
+                    setIsMobileMenuOpen(false);
+                  }}
                   className="text-xl text-[var(--foreground-muted)] hover:text-[var(--accent-primary)] transition-colors"
                 >
                   {item.label}

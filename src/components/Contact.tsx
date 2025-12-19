@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { trackExternalLink, trackCTAClick } from "@/lib/analytics";
 
 const socialLinks = [
   {
@@ -84,6 +85,7 @@ export default function Contact() {
           >
             <a
               href="mailto:omer@omertal.com"
+              onClick={() => trackCTAClick("Email")}
               className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--background-card)] border border-[var(--border)] rounded-xl hover:border-[var(--accent-primary)] transition-colors group"
             >
               <svg
@@ -118,6 +120,7 @@ export default function Contact() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackExternalLink(link.name, link.url)}
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
